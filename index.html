@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>JARVIS ALARME 3.0 – BY MARIO.S</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="booting">
+<div id="intro">
+  <div class="glow"></div><canvas id="icv"></canvas><div class="scan"></div>
+  <div class="arc"><i class="r0"></i><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="core"></i></div>
+  <div class="ititle">JARVIS ALARME 3.0</div>
+  <div class="isign">BY MARIO.S</div>
+  <div id="ilog"></div>
+  <button id="igo">▶ INITIALISER LE SYSTÈME</button>
+  <button id="iskip">Passer ›</button>
+</div>
+<header>
+  <div class="logo">BY <b>MARIO.S</b></div>
+  <h1>JARVIS ALARME <span>3.0</span></h1>
+  <span id="net" class="net"></span>
+</header>
+
+<section id="hero">
+  <div id="robot" data-state="idle" data-emo="neutral">
+    <div class="antenna"></div>
+    <div class="head"><div class="face"><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div></div>
+    <div class="ring"></div>
+    <div class="hr hr1"></div><div class="hr hr2"></div>
+  </div>
+  <div id="clock">00:00:00</div>
+  <div id="date"></div>
+  <div id="hudinfo">
+    <div><small>ALARMES</small><b id="h-al">0</b></div>
+    <div><small>PROCHAINE</small><b id="h-nx">--:--</b></div>
+    <div><small>RÉSEAU</small><b id="h-net">--</b></div>
+    <div><small>BATTERIE</small><b id="h-bat">N/D</b></div>
+  </div>
+  <p id="say">Appuyez sur le micro et dites « Bonjour Jarvis ».</p>
+  <div class="cmd">
+    <button id="mic" aria-label="Parler à Jarvis">🎤</button>
+    <input id="txt" placeholder="Ou tapez une commande…" autocomplete="off">
+    <button id="send">OK</button>
+  </div>
+</section>
+
+<nav>
+  <button class="on" data-t="voice">Jarvis</button>
+  <button data-t="alarm">Alarmes</button>
+  <button data-t="weather">Météo</button>
+  <button data-t="fx">Effets</button>
+</nav>
+
+<section id="p-voice" class="panel on">
+  <div class="chips">
+    <button data-c="Quelle heure est-il ?">🕒 Heure</button>
+    <button data-c="Quelle est la date aujourd'hui ?">📅 Date</button>
+    <button data-c="Bonjour Jarvis">👋 Bonjour</button>
+    <button data-c="Quelle est la météo à Madagascar ?">🌴 Météo Madagascar</button>
+    <button data-c="Météo à Paris">🗼 Météo Paris</button>
+    <button data-c="Quelles sont les actualités ?">📰 Actualités</button>
+  </div>
+</section>
+
+<section id="p-alarm" class="panel">
+  <div class="card form">
+    <input type="time" id="atime">
+    <input id="alabel" placeholder="Nom (ex : Réveil)">
+    <input id="amsg" placeholder="Message vocal (ex : Debout, il est l'heure !)">
+    <label class="chk"><input type="checkbox" id="adaily" checked> Répéter chaque jour</label>
+    <div class="row">
+      <button class="primary" id="asave">Ajouter</button>
+      <button id="atest">🔊 Tester</button>
+      <button id="acancel" hidden>Annuler</button>
+    </div>
+  </div>
+  <div id="alist"></div>
+</section>
+
+<section id="p-weather" class="panel">
+  <div class="row">
+    <input id="wcity" placeholder="Ville (ex : Antananarivo, Tokyo…)">
+    <button class="primary" id="wgo">Chercher</button>
+  </div>
+  <div id="wres" class="card muted">Entrez une ville de n'importe quel pays.</div>
+</section>
+
+<section id="p-fx" class="panel">
+  <div class="card">
+    <button class="primary" id="fxbtn">🎙️ Activer le micro</button>
+    <p class="muted">Votre voix passe par les effets en direct. Utilisez un casque pour éviter le larsen. Les navigateurs ne permettent pas d'appliquer ces effets à la voix de synthèse de Jarvis.</p>
+    <div id="fxlist"></div>
+    <button id="fxreset">Réinitialiser</button>
+  </div>
+</section>
+
+<div id="ringov" hidden>
+  <div class="ringbox">
+    <div class="big">⏰</div>
+    <h2 id="rtitle"></h2>
+    <p id="rmsg"></p>
+    <div class="row">
+      <button class="primary" id="rstop">STOP</button>
+      <button id="rsnz">SNOOZE 5 min</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
